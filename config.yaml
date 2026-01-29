@@ -1,0 +1,50 @@
+# Data Quality Check Configuration
+# If this file is empty or a table/column is not specified,
+# the tool will check all tables/columns using intelligent inference
+
+tables:
+  customers:
+    columns:
+      email:
+        rule_type: regex
+        pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+      phone:
+        rule_type: inferred  # Will use column name inference (phone pattern)
+      age:
+        rule_type: range
+        min: 0
+        max: 120
+      registration_date:
+        rule_type: date_format
+        format: "%Y-%m-%d"
+  
+  orders:
+    columns:
+      order_date:
+        rule_type: date_format
+        format: "%Y-%m-%d"
+      quantity:
+        rule_type: range
+        min: 1
+        max: 100
+      price:
+        rule_type: range
+        min: 0
+        max: 10000
+  
+  products:
+    columns:
+      price:
+        rule_type: range
+        min: 0
+        max: 10000
+  
+  employees:
+    columns:
+      salary:
+        rule_type: range
+        min: 0
+        max: 500000
+
+# Note: Tables and columns not listed here will still be checked
+# using intelligent column name inference
